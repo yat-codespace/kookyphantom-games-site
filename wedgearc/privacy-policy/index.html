@@ -1,38 +1,537 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy – WedgeArc: Visual Focus Timer</title>
-  <link rel="stylesheet" href="../../assets/style.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy policy for WedgeArc: Visual Focus Timer by KookyPhantom Games.">
+  <title>WedgeArc Privacy Policy | KookyPhantom Games</title>
+  <style>
+    :root {
+      /* WedgeArc signature palette */
+      --bg-canvas: #f2f1f7;
+      --bg-surface: #ffffff;
+      --bg-header: rgba(242, 241, 247, 0.88);
+      --ink-primary: #242538;
+      --ink-secondary: #5c5f78;
+      --ink-muted: #7b7e96;
+      --indigo: #5559c7;
+      --indigo-soft: #eef0ff;
+      --peach: #f8e2c6;
+      --peach-strong: #c8742a;
+      --peach-border: #edd0ab;
+      --border: #e4e3ee;
+      --shadow-card: 0 18px 45px rgba(36, 37, 56, 0.06);
+      --radius-card: 22px;
+      --radius-pill: 999px;
+      --container-max: 860px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 12% 0%, #eae9f9 0%, transparent 42%),
+        radial-gradient(circle at 90% 8%, #faece0 0%, transparent 36%),
+        var(--bg-canvas);
+    }
+
+    a {
+      color: var(--indigo);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--indigo);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink-primary);
+      color: #ffffff;
+      padding: 0.65rem 1rem;
+      border-radius: 0 0 10px 0;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 0;
+    }
+
+    .container {
+      width: min(100% - 2rem, var(--container-max));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(228, 227, 238, 0.85);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .publisher-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--ink-primary);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .publisher-mark:hover {
+      text-decoration: none;
+    }
+
+    .mark-symbol {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--peach);
+      color: var(--peach-strong);
+      border: 1px solid var(--peach-border);
+      flex-shrink: 0;
+    }
+
+    .site-header nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .site-header nav a {
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .site-header nav a:hover {
+      background: rgba(85, 89, 199, 0.08);
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+
+    .site-header nav a[aria-current="page"] {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-weight: 600;
+    }
+
+    /* Main Card */
+    .policy-main {
+      flex: 1;
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    .policy-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: clamp(1.75rem, 4vw, 3rem);
+    }
+
+    .policy-heading {
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin: 0;
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--peach);
+      color: var(--peach-strong);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .package-badge {
+      display: inline-block;
+      padding: 0.22rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 0 1.25rem;
+      font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+
+    .policy-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background: #f8f8fc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .policy-meta dt {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .policy-meta dd {
+      margin: 0;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      overflow-wrap: anywhere;
+    }
+
+    /* Sections */
+    section {
+      padding: 1.15rem 0;
+    }
+
+    section + section {
+      border-top: 1px solid #f0eff6;
+    }
+
+    h2 {
+      margin: 0 0 0.65rem;
+      font-size: 1.22rem;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 1.05em;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--indigo), var(--peach-strong));
+      flex-shrink: 0;
+    }
+
+    p {
+      margin: 0 0 0.9rem;
+      color: var(--ink-secondary);
+      font-size: 0.975rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 0.4rem 0 0.95rem;
+      padding-left: 1.35rem;
+      color: var(--ink-secondary);
+    }
+
+    li {
+      margin-bottom: 0.42rem;
+      font-size: 0.97rem;
+    }
+
+    li::marker {
+      color: var(--indigo);
+    }
+
+    strong {
+      color: var(--ink-primary);
+    }
+
+    address {
+      font-style: normal;
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 14px;
+      background: var(--indigo-soft);
+      border: 1px solid #dfe2fa;
+      color: var(--ink-primary);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.4rem 0 2rem;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .footer-content p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 560px) {
+      .policy-main {
+        padding: 1.25rem 0 2.5rem;
+      }
+
+      .policy-card {
+        padding: 1.4rem 1.25rem;
+        border-radius: 18px;
+      }
+
+      .header-content {
+        padding: 0.75rem 0;
+      }
+
+      .site-header nav a {
+        padding: 0.35rem 0.65rem;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
 </head>
 <body>
-  <main class="container">
-    <h1>Privacy Policy for WedgeArc</h1>
-    <p><strong>App:</strong> WedgeArc: Visual Focus Timer (<code>com.kookyphantom.wedgearc</code>)<br />
-       <strong>Developer:</strong> KookyPhantom Games (Yatin N Parmar)<br />
-       <strong>Effective Date:</strong> December 19, 2026</p>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <h2>1. Information We Collect</h2>
-    <p>WedgeArc does not require you to create an account and does not collect, store, or transmit your personal information to our servers. Your timer settings, focus presets, and custom routines are stored locally on your device.</p>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="publisher-mark" href="../../index.html" aria-label="KookyPhantom Games home">
+        <span class="mark-symbol" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" opacity="0.35"></circle>
+            <path d="M12 3a9 9 0 0 1 9 9"></path>
+            <path d="M12 12l5-5"></path>
+          </svg>
+        </span>
+        <span>KookyPhantom Games</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="../../index.html">Home</a>
+        <a href="index.html" aria-current="page">Privacy</a>
+      </nav>
+    </div>
+  </header>
 
-    <h2>2. In-App Purchases &amp; Billing</h2>
-    <p>WedgeArc offers optional paid upgrades (WedgeArc Pro subscriptions and lifetime purchases) processed exclusively through <strong>Google Play Billing</strong>. We do not receive or store your payment card or banking details. Please review <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a> for information on how Google handles purchase data.</p>
+  <main id="main-content" class="policy-main">
+    <article class="container policy-card">
+      <header class="policy-heading">
+        <div class="eyebrow-row">
+          <p class="eyebrow">WedgeArc: Visual Focus Timer</p>
+          <span class="package-badge">com.kookyphantom.wedgearc</span>
+        </div>
+        <h1>Privacy Policy</h1>
+        <dl class="policy-meta">
+          <div>
+            <dt>Effective date</dt>
+            <dd>19 December 2026</dd>
+          </div>
+          <div>
+            <dt>Publisher</dt>
+            <dd>KookyPhantom Games</dd>
+          </div>
+          <div>
+            <dt>Support</dt>
+            <dd><a href="mailto:gamesupport.kp@gmail.com">gamesupport.kp@gmail.com</a></dd>
+          </div>
+        </dl>
+      </header>
 
-    <h2>3. Advertising &amp; Analytics</h2>
-    <p>WedgeArc does not display third-party advertisements and does not use third-party advertising SDKs.</p>
+      <section aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <p>
+          WedgeArc: Visual Focus Timer is a focus timer and routine-building app
+          developed by KookyPhantom Games and intended for teenagers and adults ages
+          13 and older. This policy explains what information is stored locally on
+          your device, how Android backup and device transfer may handle that data,
+          and how optional in-app purchases are processed through Google Play Billing.
+        </p>
+      </section>
 
-    <h2>4. Data Storage &amp; Deletion</h2>
-    <p>Because your app preferences and routines are stored locally on your device, you can delete all WedgeArc data at any time by clearing the app's storage in Android Settings or uninstalling the app.</p>
+      <section aria-labelledby="stored-information">
+        <h2 id="stored-information">Information stored on your device</h2>
+        <p>WedgeArc stores the following information in the app's private local storage:</p>
+        <ul>
+          <li>Your timer presets and selected focus durations.</li>
+          <li>Custom routines and micro-step stacks you create.</li>
+          <li>Your app preferences, such as appearance, sound, or haptic feedback settings.</li>
+          <li>Local entitlement state used to reflect whether WedgeArc Pro is unlocked.</li>
+        </ul>
+        <p>
+          WedgeArc does not require an account and does not transmit your personal
+          routines, timer history, or preferences to servers operated by KookyPhantom
+          Games.
+        </p>
+      </section>
 
-    <h2>5. Children's Privacy</h2>
-    <p>WedgeArc is not directed toward children under the age of 13, and we do not knowingly collect personal information from children.</p>
+      <section aria-labelledby="backup-transfer">
+        <h2 id="backup-transfer">Android backup and device transfer</h2>
+        <p>
+          Depending on your device and Android settings, Android may copy WedgeArc's
+          local preference and routine files to an Android-managed cloud backup or
+          transfer them to another device during setup.
+        </p>
+        <p>
+          The backup or transfer service is provided and controlled by Android, your
+          device manufacturer, or your chosen backup provider. KookyPhantom Games does
+          not operate a server that receives these backups and cannot access or restore
+          them for you. You can manage backup and device-transfer options through your
+          device and account settings.
+        </p>
+      </section>
 
-    <h2>6. Changes to This Policy</h2>
-    <p>If we add new features (such as cloud sync, analytics, or ads) in future updates, we will update this Privacy Policy and revise the effective date above.</p>
+      <section aria-labelledby="in-app-purchases">
+        <h2 id="in-app-purchases">In-app purchases and billing</h2>
+        <p>
+          WedgeArc offers optional paid upgrades (<strong>WedgeArc Pro</strong>
+          subscriptions and lifetime purchases) processed exclusively through
+          <strong>Google Play Billing</strong>. When you purchase a subscription or
+          one-time unlock, Google processes the payment and handles purchase
+          verification and subscription management.
+        </p>
+        <p>
+          KookyPhantom Games does not collect, receive, or store your payment card
+          details or banking information. For details on how Google handles purchase
+          and billing data, see the
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+        </p>
+      </section>
 
-    <h2>7. Contact Us</h2>
-    <p>If you have questions about this Privacy Policy, contact us at: <a href="mailto:gamesupport.kp@gmail.com">gamesupport.kp@gmail.com</a></p>
+      <section aria-labelledby="advertising-analytics">
+        <h2 id="advertising-analytics">Advertising and analytics</h2>
+        <p>
+          WedgeArc does not display third-party advertisements and does not use
+          Google AdMob or other third-party advertising SDKs. WedgeArc does not
+          include a separate third-party analytics service, crash-reporting service,
+          authentication service, or social-networking service.
+        </p>
+      </section>
+
+      <section aria-labelledby="support-email">
+        <h2 id="support-email">Support email</h2>
+        <p>
+          If you voluntarily email
+          <a href="mailto:gamesupport.kp@gmail.com">gamesupport.kp@gmail.com</a>,
+          KookyPhantom Games will receive your email address, message, and any
+          attachments you choose to send. This information is received through the
+          email service rather than collected by WedgeArc and is used only to
+          understand and respond to your request.
+        </p>
+      </section>
+
+      <section aria-labelledby="retention-deletion">
+        <h2 id="retention-deletion">Retention and deletion</h2>
+        <p>
+          Your routines, presets, and preferences remain in the app's local storage
+          until you edit or delete them in the app, clear WedgeArc's storage in
+          Android Settings, or uninstall the app. Copies held by an Android-managed
+          backup service follow that provider's settings and retention rules.
+        </p>
+      </section>
+
+      <section aria-labelledby="children">
+        <h2 id="children">Children's privacy</h2>
+        <p>
+          WedgeArc is intended for users ages 13 and older and is not directed to
+          children under 13. KookyPhantom Games does not knowingly collect personal
+          information from children.
+        </p>
+      </section>
+
+      <section aria-labelledby="changes">
+        <h2 id="changes">Changes to this policy</h2>
+        <p>
+          This policy may be updated if WedgeArc's features or data practices change
+          (for example, if cloud sync, analytics, or advertising are introduced in a
+          future update). The effective date will be updated whenever a revised
+          policy is published.
+        </p>
+      </section>
+
+      <section aria-labelledby="contact">
+        <h2 id="contact">Contact</h2>
+        <p>For privacy questions or support, contact:</p>
+        <address>
+          <strong>KookyPhantom Games</strong><br>
+          <a href="mailto:gamesupport.kp@gmail.com">gamesupport.kp@gmail.com</a>
+        </address>
+      </section>
+    </article>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© KookyPhantom Games</p>
+      <a href="../../index.html">Back to homepage</a>
+    </div>
+  </footer>
 </body>
 </html>
